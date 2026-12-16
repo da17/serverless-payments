@@ -1,0 +1,14 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+tfplan
+*.tfplan
+crash.log
+
+# Python
+.venv/
+__pycache__/
+
+# Local secrets, never committed
+.env
