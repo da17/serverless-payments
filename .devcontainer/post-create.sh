@@ -18,6 +18,13 @@ if ! grep -qF 'source "$HOME/.venv/bin/activate"' "$HOME/.bashrc"; then
 echo 'source "$HOME/.venv/bin/activate"' >> "$HOME/.bashrc"
 fi
 
+# Shortcut: tf = terraform, plus Tab completeion.
+if ! grep -qF 'alias tf=terraform' "$HOME/.bashrc"; then
+    echo 'alias tf=terraform' >> "$HOME/.bashrc"
+fi
+
+terraform -install-autocomplete 2>/dev/null || true
+
 # Install the git hooks only once the pre-commit config exists.
 if [ -f .pre-commit-config.yaml ]; then
 "$HOME/.venv/bin/pre-commit" install
