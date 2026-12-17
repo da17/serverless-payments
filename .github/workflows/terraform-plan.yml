@@ -2,9 +2,6 @@ name: terraform-plan
 
 on:
   pull_request:
-    paths:
-      - "infra/**"
-      - ".github/workflows/terraform-*.yml"
 
 permissions:
   id-token: write   # lets the job ask GitHub for an OIDC token
